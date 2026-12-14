@@ -557,12 +557,14 @@
       max-width:920px;
       display:grid;
       grid-template-columns:400px 1fr;
+      grid-template-areas:"bar bar" "hero body" "gallery body" "identity body";
       align-items:start;
     }
-    .sheet:not(.cmp-mode) .sheet-floating-bar{grid-column:1/-1;}
-    .sheet:not(.cmp-mode) .sheet-hero{grid-column:1;border-radius:20px 0 0 20px;}
-    .sheet:not(.cmp-mode) .gallery-strip{grid-column:1;}
-    .sheet:not(.cmp-mode) .sheet-body{grid-column:2;grid-row:2/4;padding:28px 32px 24px;}
+    .sheet:not(.cmp-mode) .sheet-floating-bar{grid-area:bar;}
+    .sheet:not(.cmp-mode) .sheet-hero{grid-area:hero;border-radius:20px 0 0 20px;}
+    .sheet:not(.cmp-mode) .gallery-strip{grid-area:gallery;}
+    .sheet:not(.cmp-mode) .sheet-identity{grid-area:identity;}
+    .sheet:not(.cmp-mode) .sheet-body{grid-area:body;padding:28px 32px 24px;}
   }
   .finder-wrap,.cmp-wrap{animation:panelIn .35s var(--ease);}
   .smap-tab-body{animation:panelIn .2s var(--ease);}
@@ -589,11 +591,12 @@
     outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px;
   }
   @media(min-width:720px){.sheet-hero{border-radius:20px 20px 0 0;}}
-  .sheet-body{padding:18px 18px 16px;}
-  .sheet-body h2{font-size:var(--fs-19);margin:0 0 2px;color:var(--ink);text-transform:uppercase;}
-  .sheet-body .kr-full{color:var(--muted);font-size:var(--fs-13);margin-bottom:10px;}
+  .sheet-identity{padding:18px 18px 0;}
+  .sheet-body{padding:0 18px 16px;}
+  .sheet-identity h2{font-size:var(--fs-19);margin:0 0 2px;color:var(--ink);text-transform:uppercase;}
+  .sheet-identity .kr-full{color:var(--muted);font-size:var(--fs-13);margin-bottom:10px;}
   .price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px;}
-  .sheet-body .price-full{font-size:var(--fs-18);font-weight:800;color:var(--navy-deep);margin:0;}
+  .price-full{font-size:var(--fs-18);font-weight:800;color:var(--navy-deep);margin:0;}
   .sheet-body .desc{font-size:var(--fs-13-5);line-height:1.6;color:#333;background:var(--paper);padding:10px 12px;border-radius:10px;margin-bottom:14px;}
   .price-color-swatches{display:flex;gap:8px;flex:none;}
   .color-swatch{
@@ -6452,10 +6455,12 @@ function seriesMapShowDetail(idx, seriesName, backKind){
     ${backBtn}
     <div class="sheet-hero" style="background:${p.grad};overflow:hidden;">${sheetHeroContent(p)}</div>
     ${galleryStripHtml(p)}
-    <div class="sheet-body">
+    <div class="sheet-identity">
       <h2>${p.name}</h2>
       <div class="kr-full">${p.kr}</div>
       <div class="price-row"><div class="price-full">${fmtPrice(p)}</div>${colorTagsHtml(p)}</div>
+    </div>
+    <div class="sheet-body">
       <div class="desc">${p.desc}</div>
       <div class="sheet-reveal-2">
         ${perfHtml}
@@ -6707,10 +6712,12 @@ function openSheet(p){
     <div class="sheet-floating-bar"><button class="x floating" onclick="closeSheet()" aria-label="닫기">✕</button></div>
     <div class="sheet-hero" style="background:${p.grad};overflow:hidden;">${sheetHeroContent(p)}</div>
     ${galleryStripHtml(p)}
-    <div class="sheet-body">
+    <div class="sheet-identity">
       <h2>${p.name}</h2>
       <div class="kr-full">${p.kr}</div>
       <div class="price-row"><div class="price-full">${fmtPrice(p)}</div>${colorTagsHtml(p)}</div>
+    </div>
+    <div class="sheet-body">
       <div class="desc">${p.desc}</div>
       <div class="sheet-reveal-2">
         ${perfHtml}
@@ -7351,10 +7358,12 @@ function finderShowDetail(idx){
     <div class="sheet-floating-bar"><button class="back floating" onclick="renderFinderResults()">← 진단 결과</button></div>
     <div class="sheet-hero" style="background:${p.grad};overflow:hidden;">${sheetHeroContent(p)}</div>
     ${galleryStripHtml(p)}
-    <div class="sheet-body">
+    <div class="sheet-identity">
       <h2>${p.name}</h2>
       <div class="kr-full">${p.kr}</div>
       <div class="price-row"><div class="price-full">${fmtPrice(p)}</div>${colorTagsHtml(p)}</div>
+    </div>
+    <div class="sheet-body">
       <div class="desc">${p.desc}</div>
       ${perfHtml}
       <table class="specs">${rows}</table>
@@ -7660,10 +7669,12 @@ function stringFinderShowDetail(idx){
     <div class="sheet-floating-bar"><button class="back floating" onclick="renderStringFinderResults()">← 진단 결과</button></div>
     <div class="sheet-hero" style="background:${p.grad};overflow:hidden;">${sheetHeroContent(p)}</div>
     ${galleryStripHtml(p)}
-    <div class="sheet-body">
+    <div class="sheet-identity">
       <h2>${p.name}</h2>
       <div class="kr-full">${p.kr}</div>
       <div class="price-row"><div class="price-full">${fmtPrice(p)}</div>${colorTagsHtml(p)}</div>
+    </div>
+    <div class="sheet-body">
       <div class="desc">${p.desc}</div>
       ${perfHtml}
       <table class="specs">${rows}</table>
