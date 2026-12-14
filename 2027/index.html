@@ -564,7 +564,8 @@
     .sheet:not(.cmp-mode) .sheet-hero{grid-area:hero;border-radius:20px 0 0 20px;}
     .sheet:not(.cmp-mode) .gallery-strip{grid-area:gallery;}
     .sheet:not(.cmp-mode) .sheet-identity{grid-area:identity;}
-    .sheet:not(.cmp-mode) .sheet-body{grid-area:body;padding:28px 32px 24px;}
+    .sheet:not(.cmp-mode) .sheet-body{grid-area:body;padding:56px 32px 24px;}
+    .sheet:not(.cmp-mode) table.specs td:first-child{width:38%;}
   }
   .finder-wrap,.cmp-wrap{animation:panelIn .35s var(--ease);}
   .smap-tab-body{animation:panelIn .2s var(--ease);}
@@ -1879,7 +1880,7 @@ function fmtPrice(p){
   return p.price.toLocaleString('ko-KR')+'원';
 }
 function specLabelHtml(k){
-  return k==='적정스트링장력' ? '적정<br>스트링장력' : k;
+  return k;
 }
 
 function syncScrollFade(el){
