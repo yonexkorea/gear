@@ -552,6 +552,18 @@
     .sheet::before{display:none;} /* centered desktop modal, not a bottom sheet */
   }
   @media(min-width:720px){.sheet.cmp-mode{max-width:900px;}}
+  @media(min-width:960px){
+    .sheet:not(.cmp-mode){
+      max-width:920px;
+      display:grid;
+      grid-template-columns:400px 1fr;
+      align-items:start;
+    }
+    .sheet:not(.cmp-mode) .sheet-floating-bar{grid-column:1/-1;}
+    .sheet:not(.cmp-mode) .sheet-hero{grid-column:1;border-radius:20px 0 0 20px;}
+    .sheet:not(.cmp-mode) .gallery-strip{grid-column:1;}
+    .sheet:not(.cmp-mode) .sheet-body{grid-column:2;grid-row:2/4;padding:28px 32px 24px;}
+  }
   .finder-wrap,.cmp-wrap{animation:panelIn .35s var(--ease);}
   .smap-tab-body{animation:panelIn .2s var(--ease);}
   .sheet-reveal-2{animation:panelIn .5s var(--ease) .1s both;}
@@ -6504,7 +6516,7 @@ function galleryStripHtml(p){
   const thumbs = imgs.length<2 ? '' : imgs.map((src,i)=>`<img src="${src}" onclick="setHeroImage('${src}',this,${i})"
       style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex:none;cursor:pointer;
       border:2px solid ${i===0?'var(--navy)':'transparent'};" class="gallery-thumb">`).join('');
-  return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 0;">
+  return `<div class="gallery-strip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 0;">
     <div id="galleryThumbWrap" style="display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;">${thumbs}</div>
     ${recoHtml}
   </div>`;
