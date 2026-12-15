@@ -290,6 +290,9 @@
   .filter-mode-tabs button.mode-reset-all:hover{color:var(--blue);opacity:.75;}
   .serieswrap{padding:12px 16px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
   .serieswrap::-webkit-scrollbar{display:none;}
+  @media(min-width:1600px){
+    .filter-mode-tabs, .serieswrap{ max-width:1600px; margin-left:auto; margin-right:auto; }
+  }
   .chip{
     flex:none;padding:6px 13px;border-radius:999px;font-size:var(--fs-12-5);font-weight:700;
     background:#fff;border:1px solid var(--line);color:var(--muted);cursor:pointer;
