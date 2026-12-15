@@ -782,6 +782,7 @@
   .finder-promo .fp-cta:hover{opacity:.92;}
   .finder-promo .fp-cta:active{transform:scale(.96);}
   @media print{ .finder-promo-wrap{display:none !important;} }
+  @media(min-width:1600px){ .finder-promo-wrap{ max-width:1600px; margin-left:auto; margin-right:auto; } }
 
   /* ---------- RACQUET GUIDE sheet ---------- */
   .rg-sheet{position:relative;}
@@ -825,6 +826,13 @@
     .rg-hero{ padding:48px 64px 52px; min-height:380px; }
     .rg-hero-text{ max-width:440px; }
     .rg-hero-desc{ font-size:15px; }
+  }
+  /* the source photos are a tight product shot on one side with a plain
+     sky backdrop filling the rest; background-size:cover keeps that same
+     ratio however wide the window gets, so past ~1600px the plain backdrop
+     turns into a huge dead void. Cap the banner so it stops growing. */
+  @media(min-width:1600px){
+    .rg-hero{ max-width:1600px; margin-left:auto; margin-right:auto; }
   }
 
   .rg-section{padding:36px 20px 0;}
