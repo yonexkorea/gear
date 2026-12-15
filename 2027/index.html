@@ -319,6 +319,15 @@
   }
   .series-hero .sh-cta:hover{opacity:.92;}
   .series-hero .sh-cta:active{transform:scale(.96);}
+  /* same mobile-sized padding/type left this card feeling cramped to one
+     side with a lot of dead space on wide desktop windows; scale it up */
+  @media(min-width:960px){
+    .series-hero{ padding:40px 48px; min-height:260px; }
+    .series-hero .sh-kicker{ font-size:16px; }
+    .series-hero .sh-title{ font-size:clamp(32px,3vw,44px); }
+    .series-hero .sh-desc{ font-size:16px; max-width:420px; }
+    .series-hero .sh-cta{ font-size:14px; padding:11px 20px; }
+  }
   .sh-dots{display:flex;gap:6px;margin-top:14px;}
   .sh-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .15s ease,width .15s ease;}
   .sh-dot.active{background:#fff;width:16px;border-radius:3px;}
@@ -809,6 +818,14 @@
   }
   .rg-hero-standalone:active .rg-hero-cta{transform:scale(.96);}
   @media (hover:hover) and (pointer:fine){ .rg-hero-standalone:hover .rg-hero-cta{opacity:.9;} }
+  /* on wide desktop windows this banner stays full-bleed, but 82%-wide
+     right/left-aligned text ends up jammed against the literal viewport edge;
+     pull it in with real padding and cap it to a readable column instead */
+  @media(min-width:960px){
+    .rg-hero{ padding:48px 64px 52px; min-height:380px; }
+    .rg-hero-text{ max-width:440px; }
+    .rg-hero-desc{ font-size:15px; }
+  }
 
   .rg-section{padding:36px 20px 0;}
   .rg-section-head{display:flex;align-items:flex-start;gap:8px;}
