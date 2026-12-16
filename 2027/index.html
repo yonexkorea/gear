@@ -582,19 +582,26 @@
   }
   @media(min-width:720px){.sheet.cmp-mode{max-width:900px;}}
   @media(min-width:960px){
-    .sheet:not(.cmp-mode){
+    /* Only the product-detail sheet variants render .sheet-hero as a direct
+       child of #sheet (openSheet, seriesMapShowDetail, finderShowDetail,
+       stringFinderShowDetail, etc). Utility sheets (racquet guide, series
+       map overview, string matrix, shoe/tennis tech, finder results) wrap
+       their content in their own single root element instead, and must not
+       be pulled into this product-detail grid or their content collapses
+       into the narrow first column with an empty gap beside it. */
+    .sheet:not(.cmp-mode):has(> .sheet-hero){
       max-width:920px;
       display:grid;
       grid-template-columns:400px 1fr;
       grid-template-areas:"bar bar" "hero body" "gallery body" "identity body";
       align-items:start;
     }
-    .sheet:not(.cmp-mode) .sheet-floating-bar{grid-area:bar;}
-    .sheet:not(.cmp-mode) .sheet-hero{grid-area:hero;border-radius:20px 0 0 0;}
-    .sheet:not(.cmp-mode) .gallery-strip{grid-area:gallery;}
-    .sheet:not(.cmp-mode) .sheet-identity{grid-area:identity;}
-    .sheet:not(.cmp-mode) .sheet-body{grid-area:body;padding:56px 32px 24px;}
-    .sheet:not(.cmp-mode) table.specs td:first-child{width:38%;}
+    .sheet:not(.cmp-mode):has(> .sheet-hero) .sheet-floating-bar{grid-area:bar;}
+    .sheet:not(.cmp-mode):has(> .sheet-hero) .sheet-hero{grid-area:hero;border-radius:20px 0 0 0;}
+    .sheet:not(.cmp-mode):has(> .sheet-hero) .gallery-strip{grid-area:gallery;}
+    .sheet:not(.cmp-mode):has(> .sheet-hero) .sheet-identity{grid-area:identity;}
+    .sheet:not(.cmp-mode):has(> .sheet-hero) .sheet-body{grid-area:body;padding:56px 32px 24px;}
+    .sheet:not(.cmp-mode):has(> .sheet-hero) table.specs td:first-child{width:38%;}
   }
   .finder-wrap,.cmp-wrap{animation:panelIn .35s var(--ease);}
   .smap-tab-body{animation:panelIn .2s var(--ease);}
