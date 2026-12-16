@@ -874,12 +874,13 @@
   .rg-venn-label-mid{left:50%;}
   .rg-venn-label-right{left:76.6%;}
 
-  .rg-selector-legend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;}
+  .rg-selector-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:16px;}
   .rg-legend-col{border:none;background:none;padding:10px 4px;text-align:center;cursor:pointer;border-top:3px solid var(--line);transition:transform .1s ease;}
   .rg-legend-col:active{transform:scale(.96);}
   .rg-legend-col-astrox{border-top-color:#e8622c;}
   .rg-legend-col-arcsaber{border-top-color:#d43a4a;}
   .rg-legend-col-nanoflare{border-top-color:#37c8b0;}
+  .rg-legend-col-tenor-ff{border-top-color:#5b3a8e;}
   .rg-legend-name{font-size:var(--fs-11-5);font-weight:900;letter-spacing:-.01em;color:var(--ink);margin-bottom:6px;font-style:italic;}
   .rg-legend-balance{font-size:var(--fs-8-5);line-height:1.5;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-bottom:8px;text-transform:uppercase;}
   .rg-legend-balance span{display:block;white-space:nowrap;}
@@ -2674,6 +2675,7 @@ const RACQUET_GUIDE_SERIES = [
   {key:'ASTROX', axis:'POWER', balance:'헤드헤비 (HEAD-HEAVY)', trait:'위력적인 스매시로 지속적인 공격 가능', img:'../shared-images/astrox-99-pro.jpg'},
   {key:'ARCSABER', axis:'ACCURACY', balance:'이븐밸런스 (EVEN-BALANCE)', trait:'탁월한 타구감과 정확성으로 경기 컨트롤', img:'../shared-images/arcsaber-11-pro.jpg'},
   {key:'NANOFLARE', axis:'SPEED', balance:'헤드라이트 (HEAD-LIGHT)', trait:'빠른 샷으로 파워를 생성하는 헤드 라이트 라켓', img:'../shared-images/nanoflare-800-pro.jpg'},
+  {key:'TENOR-FF', label:'TENOR-ff', axis:'NATURAL MOTION', balance:'내추럴모션 (NATURAL MOTION)', trait:'자연스러운 움직임으로 이끌어내는 퍼포먼스'},
 ];
 /* Inlined verbatim (with font-family fixes) from shared-images/racquet-technology-isometric.svg */
 const RACQUET_TECHNOLOGY_ISOMETRIC_SVG = `<svg class="rg-iso-svg" role="img" aria-label="ISOMETRIC 기술 설명 다이어그램" id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 390 600">
@@ -3886,7 +3888,7 @@ function racquetGuideContentHtml(){
   const legendHtml = RACQUET_GUIDE_SERIES.map(s=>{
     const [balanceKo, balanceEn] = s.balance.split(' (');
     return `<button class="rg-legend-col rg-legend-col-${s.key.toLowerCase()}" onclick="racquetGuideGoToSeries('${s.key}')">
-      <div class="rg-legend-name">${s.key}</div>
+      <div class="rg-legend-name">${s.label || s.key}</div>
       <div class="rg-legend-balance"><span>${balanceKo}</span><span>(${balanceEn}</span></div>
       <div class="rg-legend-trait">${s.trait}</div>
     </button>`;
