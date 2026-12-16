@@ -345,10 +345,16 @@
     width:100%;border:none;text-align:left;font:inherit;color:inherit;cursor:pointer;
     -webkit-appearance:none;appearance:none;position:relative;overflow:hidden;
     border-radius:16px;margin:14px 0 12px;min-height:182px;
-    background-size:cover;background-position:center;background-color:#f4f1ee;
+    background-image:var(--ssh-img);background-size:cover;background-position:center;background-color:#f4f1ee;
     display:flex;flex-direction:column;justify-content:center;
     touch-action:pan-y;
     transition:transform .1s ease,opacity .18s cubic-bezier(.2,0,0,1);
+  }
+  /* a banner's own --ssh-img-desktop (set inline, only where a desktop-
+     specific crop was provided) swaps in past the same 960px breakpoint
+     used elsewhere; others keep using --ssh-img at every width. */
+  @media(min-width:960px){
+    .ssh{ background-image:var(--ssh-img-desktop,var(--ssh-img)); }
   }
   .ssh:active{transform:scale(.98);}
   .ssh:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
@@ -1326,7 +1332,8 @@ const SERIES_INFO = {
 const SHOE_SERIES_INFO = {
   'EXPLOSIVE DRIVE': {
     title: 'EXPLOSIVE DRIVE',
-    img: '../shared-images/hero-shoe-explosive-drive.jpg',
+    img: '../2027-images/hero-shoe-explosive-drive-mobile.jpg',
+    imgDesktop: '../2027-images/hero-shoe-explosive-drive-desktop.jpg',
     desc: '그라파이트 스로틀 기술이<br>차세대 쿠셔닝과<br>폭발적인 추진력 제공.',
     techs: [
       {name:'GRPHT THRTTL', kr:'그라파이트 스로틀', desc:'뒤꿈치 아래에 적용된 그라파이트 스로틀은 착지 시 압축된 뒤 빠르게 원형으로 복원되며 강력한 반발력을 생성해 더욱 강력한 추진력 제공.', img:'../shared-images/tech-explosive-drive-grpht-thrttl.jpg'},
@@ -1425,7 +1432,7 @@ function shoeSeriesHeroHtml(){
     const tSwipeHint = tList.length>1 ? ', 좌우로 스와이프하거나 화살표 키로 다른 시리즈 보기' : '';
     const tDotsHtml = tList.length>1 ? `<div class="ssh-dots">${tList.map(s=>`<span class="ssh-dot ${s===state.series?'active':''}"></span>`).join('')}</div>` : '';
     return `
-      <button type="button" class="ssh ssh-tennis" tabindex="0" style="background-image:url('${tInfo.img}')" onclick="openShoeTechSheet('${state.series}','ten')" aria-label="${tInfo.title} 기술 자세히 보기${tSwipeHint}">
+      <button type="button" class="ssh ssh-tennis" tabindex="0" style="--ssh-img:url('${tInfo.img}')" onclick="openShoeTechSheet('${state.series}','ten')" aria-label="${tInfo.title} 기술 자세히 보기${tSwipeHint}">
         <div class="ssh-body">
           <h2 class="ssh-title">${tInfo.title}</h2>
           <span class="ssh-cta">SERIES TECH <span>→</span></span>
@@ -1444,7 +1451,7 @@ function shoeSeriesHeroHtml(){
   const clickAttrs = hasTech ? `type="button" tabindex="0" onclick="openShoeTechSheet('${type}')" aria-label="${info.title} 기술 자세히 보기${swipeHint}"` : `tabindex="0" role="group" aria-label="${info.title}${swipeHint}"`;
   const dotsHtml = list.length>1 ? `<div class="ssh-dots">${list.map(t=>`<span class="ssh-dot ${t===type?'active':''}"></span>`).join('')}</div>` : '';
   return `
-    <${tag} class="ssh${hasTech?'':' ssh-static'}" style="background-image:url('${info.img}')" ${clickAttrs}>
+    <${tag} class="ssh${hasTech?'':' ssh-static'}" style="--ssh-img:url('${info.img}');${info.imgDesktop ? `--ssh-img-desktop:url('${info.imgDesktop}');` : ''}" ${clickAttrs}>
       <div class="ssh-body">
         <h2 class="ssh-title">${info.title}</h2>
         <p class="ssh-desc">${info.desc}</p>
