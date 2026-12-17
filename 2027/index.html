@@ -587,6 +587,10 @@
     .sheet::before{display:none;} /* centered desktop modal, not a bottom sheet */
   }
   @media(min-width:720px){.sheet.cmp-mode{max-width:900px;}}
+  /* series map / technology sheets (.smap-wrap) are a narrow portrait chart
+     + text, not the product-detail 2-column layout -- just give them a bit
+     more breathing room on desktop instead of pulling them into that grid */
+  @media(min-width:960px){ .sheet:has(> .smap-wrap){ max-width:680px; } }
   @media(min-width:960px){
     /* Only the product-detail sheet variants render .sheet-hero as a direct
        child of #sheet (openSheet, seriesMapShowDetail, finderShowDetail,
