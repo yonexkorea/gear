@@ -1317,13 +1317,13 @@ const SERIES_INFO = {
     mapColor: '#0d3f8a',
   },
   MUSE: {
-    grad: 'linear-gradient(135deg,#0b5a7a,#7dd8f5)',
+    grad: 'linear-gradient(135deg,#0ea5e9,#bae6fd)',
     kicker: 'DESIGN',
     title: 'FORM FOLLOWS<br>FUN',
-    titleColor: '#e3f7ff',
+    titleColor: '#ffffff',
     desc: '개성 넘치는 디자인과 경쾌한 타구감으로<br>나만의 스타일을 완성하는 라켓 시리즈',
     mapTitle: 'MUSE SERIES',
-    mapColor: '#c2185b',
+    mapColor: '#0284c7',
   },
 };
 
@@ -2008,7 +2008,7 @@ function resetFilters(){
   state.filterMode = defaultFilterModeFor(state.cat, state.sub);
   if(state.cat==='bad' && state.sub==='racquet') state.series='ASTROX';
   if(state.cat==='bad' && state.sub==='shoe') state.typeFilter='EXPLOSIVE DRIVE';
-  if(state.cat==='ten' && state.sub==='racquet') state.series='VCORE';
+  if(state.cat==='ten' && state.sub==='racquet') state.series='PERCEPT';
   if(state.cat==='ten' && state.sub==='shoe') state.series='ECLIPSION 5';
 }
 function renderCatNav(){
@@ -6536,7 +6536,7 @@ const TENNIS_SERIES_MAP_SVG = {
 </svg>
 `,
 };
-const TENNIS_SERIES_MAP_COLOR = {VCORE:'#F04E45', PERCEPT:'#00AC98', EZONE:'#00539E', MUSE:'#C2185B'};
+const TENNIS_SERIES_MAP_COLOR = {VCORE:'#F04E45', PERCEPT:'#00AC98', EZONE:'#00539E', MUSE:'#0284C7'};
 const TENNIS_SERIES_MAP_DATA = {
   VCORE: [
     {name:'Vcore Play', label:'VC PLAY', x:178.14, y:275.82},
