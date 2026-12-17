@@ -1395,7 +1395,7 @@ const SHOE_SERIES_INFO = {
   }
 };
 const TENNIS_SHOE_SERIES_INFO = {
-  'ECLIPSION GT': { title:'STABILITY', img:'../shared-images/tennis_shoes-series-stablity.jpg', techs:[
+  'ECLIPSION GT': { title:'STABILITY', img:'../2027-images/tennis-shoes-eclipsion-gt-mobile.jpg', imgDesktop:'../2027-images/tennis-shoes-eclipsion-gt-desktop.jpg', techs:[
     {name:'POWER CUSHION+ x TPU SUPPORT', kr:'파워 쿠션 플러스 x TPU 서포트', desc:'새롭게 디자인된 파워 쿠션 플러스가 특징인 TPU 구조는 보다 빠른 리바운드를 생성하여 다음 동작을 가속화.', img:'../shared-images/tech-eclipsion5-POWER-CUSHION-TPU-SUPPORT.jpg'},
     {name:'UPDATED ONE-PIECE OUTSOLE', kr:'향상된 원-피스 디자인의 밑창', desc:'보다 조밀한 아웃솔 패턴과 파워 그라파이트 시트를 적용해 움직임 중 발의 안정성과 컨트롤 향상.', img:'../shared-images/tech-eclipsion5-UPDATEDONEPIECEOUTSOLE.jpg'},
     {name:'DURABLE SKIN', kr:'듀러블 스킨', desc:'스트레스를 많이 받는 부위에 더 두꺼운 소재를 통합하여 격렬한 풋워크 동안 발 안정성과 신발 내구성 향상.', img:'../shared-images/tech-eclipsion5-DURABLESKIN.jpg'},
@@ -1440,7 +1440,7 @@ function shoeSeriesHeroHtml(){
     const tSwipeHint = tList.length>1 ? ', 좌우로 스와이프하거나 화살표 키로 다른 시리즈 보기' : '';
     const tDotsHtml = tList.length>1 ? `<div class="ssh-dots">${tList.map(s=>`<span class="ssh-dot ${s===state.series?'active':''}"></span>`).join('')}</div>` : '';
     return `
-      <button type="button" class="ssh ssh-tennis" tabindex="0" style="--ssh-img:url('${tInfo.img}')" onclick="openShoeTechSheet('${state.series}','ten')" aria-label="${tInfo.title} 기술 자세히 보기${tSwipeHint}">
+      <button type="button" class="ssh ssh-tennis" tabindex="0" style="--ssh-img:url('${tInfo.img}');${tInfo.imgDesktop ? `--ssh-img-desktop:url('${tInfo.imgDesktop}');` : ''}" onclick="openShoeTechSheet('${state.series}','ten')" aria-label="${tInfo.title} 기술 자세히 보기${tSwipeHint}">
         <div class="ssh-body">
           <h2 class="ssh-title">${tInfo.title}</h2>
           <span class="ssh-cta">SERIES TECH <span>→</span></span>
