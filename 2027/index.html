@@ -810,9 +810,15 @@
   .rg-hero{
     position:relative;overflow:hidden;border-radius:20px 20px 0 0;
     background:linear-gradient(150deg,#dce8f0,#f4f7f8 68%);
-    background-size:cover;background-position:center;
+    background-image:var(--rg-hero-img);background-size:cover;background-position:center;
     padding:24px 22px 26px;min-height:300px;
     display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  /* a banner's own --rg-hero-img-desktop (set inline, only where a desktop-
+     specific crop was provided) swaps in past the same 960px breakpoint
+     used elsewhere; others keep using --rg-hero-img at every width. */
+  @media(min-width:960px){
+    .rg-hero{ background-image:var(--rg-hero-img-desktop,var(--rg-hero-img)); }
   }
   .rg-hero-standalone{
     border-radius:0 0 20px 20px;margin:0 0 20px;cursor:pointer;
@@ -2573,22 +2579,22 @@ function openSeriesMapSheet(seriesName){
 const CATEGORY_HERO = {
   bad: {
     racquet: {
-      img:'../2027-images/hero-racquets.jpg', title:'racquets', align:'right',
+      img:'../2027-images/hero-racquets.jpg', imgDesktop:'../2027-images/hero-racquets-desktop.jpg', title:'racquets', align:'right',
       desc:'1g, 1mm의 차이가 플레이를 바꿉니다.<br>요넥스의 정밀함은 더 나은 퍼포먼스를 만듭니다.',
       cta:'라켓 가이드', action:()=>openRacquetGuideSheet()
     },
     string: {
-      img:'../2027-images/hero-strings.jpg', title:'strings', align:'right',
+      img:'../2027-images/hero-strings.jpg', imgDesktop:'../2027-images/hero-strings-desktop.jpg', title:'strings', align:'right',
       desc:'스트링의 차이가 플레이의 차이를 만듭니다.<br>요넥스는 정밀한 소재와 기술로<br>더 빠르고 강한 퍼포먼스를 완성합니다.',
       cta:'STRING MATRIX', action:()=>openStringMatrixSheet()
     },
     shuttle: {
-      img:'../2027-images/hero-shuttlecocks.jpg', title:'shuttlecocks', align:'left',
+      img:'../2027-images/hero-shuttlecocks.jpg', imgDesktop:'../2027-images/hero-shuttlecocks-desktop.jpg', title:'shuttlecocks', align:'left',
       desc:'정밀한 비행, 변함없는 퍼포먼스.<br>요넥스 셔틀콕은 세계 무대에서<br>그 성능을 증명해왔습니다.',
       cta:'셔틀콕 보기', action:()=>racquetGuideScrollToResults(), hideCta:true
     },
     shoe: {
-      img:'../2027-images/hero-shoes.jpg', title:'shoes', align:'right',
+      img:'../2027-images/hero-shoes.jpg', imgDesktop:'../2027-images/hero-shoes-desktop.jpg', title:'shoes', align:'right',
       desc:'충격을 흡수하고, 다음 스텝의 힘으로 전환합니다.<br>요넥스 배드민턴화는<br>더 빠르고 안정적인 풋워크를 지원합니다.',
       cta:'신발 보기', action:()=>racquetGuideScrollToResults(), hideCta:true
     }
@@ -2617,7 +2623,9 @@ function renderCategoryHero(){
   const cfg = (CATEGORY_HERO[state.cat] && !state.q) ? CATEGORY_HERO[state.cat][state.sub] : null;
   if(!cfg){ el.style.display='none'; el.innerHTML=''; el.onclick=null; return; }
   el.style.display = 'flex';
-  el.style.backgroundImage = `url('${cfg.img}')`;
+  el.style.setProperty('--rg-hero-img', `url('${cfg.img}')`);
+  if(cfg.imgDesktop) el.style.setProperty('--rg-hero-img-desktop', `url('${cfg.imgDesktop}')`);
+  else el.style.removeProperty('--rg-hero-img-desktop');
   el.classList.toggle('rg-hero-align-right', cfg.align==='right');
   el.setAttribute('aria-label', cfg.title + ' 보기');
   el.innerHTML = `
